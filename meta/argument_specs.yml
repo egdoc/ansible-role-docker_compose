@@ -1,0 +1,22 @@
+---
+argument_specs:
+  main:
+    options:
+      docker_compose_version:
+        type: str
+        default: 2.40.3
+      docker_compose_platform:
+        type: str
+        default: linux
+      docker_compose_arch:
+        type: str
+        default: x86_64
+      docker_compose_checksum:
+        type: str
+        default: dba9d98e1ba5bfe11d88c99b9bd32fc4a0624a30fafe68eea34d61a3e42fd372
+      docker_compose_install_dir:
+        type: str
+        default: /usr/local/libexec/docker/cli-plugins
+      docker_compose_repo_url:
+        type: str
+        default: https://github.com/docker/compose

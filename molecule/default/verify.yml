@@ -1,0 +1,14 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check docker-compose version
+      ansible.builtin.command:
+        cmd: /usr/local/libexec/docker/cli-plugins/docker-compose -v
+      changed_when: false
+      register: check_docker_compose_version
+
+    - name: Assert docker-compose version is 2.40.3
+      ansible.builtin.assert:
+        that: '"v2.40.3" in check_docker_compose_version.stdout'

@@ -1,0 +1,12 @@
+---
+- name: Ensure docker-compose installation directory exists
+  ansible.builtin.file:
+    path: '{{ docker_compose_install_dir }}'
+    state: directory
+    mode: '0755'
+
+- name: Ensure docker-compose is installed
+  ansible.builtin.get_url:
+    url: '{{ docker_compose_repo_url }}/releases/download/v{{ docker_compose_version }}/docker-compose-{{ docker_compose_platform }}-{{ docker_compose_arch }}'
+    dest: '{{ docker_compose_install_dir }}/docker-compose'
+    mode: '0755'
